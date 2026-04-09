@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Proposta di Fidanzamento</title>
+</head>
+<body>
+    <p> Proposta...</p>
+    <h2> Vuoi essere la mia ragazza ?</h2>
+<button class = "yes" onclick = "sendAnswer('NO')"> NO </button>
+<button class = "yes" onclick = "sendAnswer('YES')"> YES </button>
+<button class = "Maybe" onclick = "sendAnswer('Forse')"> Forse </button>
+
+<script>
+    function sendAnswer(answer){
+        fetch('/answer' , {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ risposta : answer})
+        })
+        .then (() => {
+            document.body.innerHTML = "<h2>Risposta inviata 💌</h2>";
+        });
+    }
+</script>
+
+
+</body>
+</html>
