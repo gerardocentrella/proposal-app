@@ -1,29 +1,186 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Proposta di Fidanzamento</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per te ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+
+            background-image: url("https://images.unsplash.com/photo-1518199266791-5375a83190b7");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* CARD */
+        .container {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1, p {
+            color: white;
+        }
+
+        .buttons {
+    position: relative;
+    margin-top: 30px;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* RIGA SUPERIORE */
+.row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 250px;
+}
+
+/* BOTTONI GENERICI */
+button {
+    padding: 10px 16px;
+    margin: 6px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* SI */
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+/* FORSE */
+.maybe {
+    background: #ffd6dc;
+    color: #ff4d6d;
+}
+
+/* NO (centrato sotto) */
+.no {
+    background: white;
+    color: #ff4d6d;
+
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+        /* CUORI */
+        .heart {
+            position: absolute;
+            color: red;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
 </head>
+
 <body>
-    <p> Proposta...</p>
-    <h2> Vuoi essere la mia ragazza ?</h2>
-<button class = "yes" onclick = "sendAnswer('NO')"> NO </button>
-<button class = "yes" onclick = "sendAnswer('YES')"> YES </button>
-<button class = "Maybe" onclick = "sendAnswer('Forse')"> Forse </button>
+
+<div class="container">
+    <h1>Ho qualcosa da dirti ❤️</h1>
+    <p>Da quando ti conosco, tutto è più bello...</p>
+    <p><strong>Vuoi essere la mia ragazza?</strong></p>
+
+    <div class="buttons">
+        <div class="row">
+            <button class="yes" onclick="sendAnswer('SI')">❤️ Sì</button>
+            <button class="maybe" onclick="goMaybe()">😕 Forse</button>
+        </div>
+
+        <button class="no" id="noBtn">😢 No</button>
+    </div>
+</div>
 
 <script>
-    function sendAnswer(answer){
-        fetch('/answer' , {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ risposta : answer})
-        })
-        .then (() => {
-            document.body.innerHTML = "<h2>Risposta inviata 💌</h2>";
+    // INVIO RISPOSTA
+    function sendAnswer(answer) {
+        fetch('/answer', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ risposta: answer })
         });
-    }
-</script>
 
+        window.location.href = "/yes.html";
+    }
+
+    // FORSE
+    function goMaybe() {
+        fetch('/answer', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ risposta: "FORSE" })
+        });
+
+        window.location.href = "/maybe.html";
+    }
+
+    // NO CHE SCAPPA (MOBILE + DESKTOP)
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    function moveButton() {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // desktop
+    noBtn.addEventListener("mouseover", moveButton);
+
+    // mobile
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveButton();
+    });
+
+    // CUORI
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
 
 </body>
 </html>
