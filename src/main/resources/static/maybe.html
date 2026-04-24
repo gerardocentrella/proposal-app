@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pensaci bene 🤔</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+
+            background: linear-gradient(120deg, #ff4d6d, #ffb3c1);
+            color: white;
+        }
+
+        /* CONTENITORE */
+        .container {
+            text-align: center;
+            width: 400px;
+        }
+
+        /* BOTTONI */.buttons {
+            position: relative;
+            margin-top: 30px;
+            height: 120px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 6px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background: white;
+            color: #ff4d6d;
+        }
+
+        /* NO posizionato ma centrato inizialmente */
+        .no {
+            background: #ff4d6d;
+            color: white;
+            position: absolute;
+
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Pensaci bene 😏</h1>
+    <p>Magari la risposta è più semplice di quanto pensi...</p>
+    <p><strong>Sei proprio sicura? 🥺</strong></p>
+
+    <div class="buttons">
+        <button class="yes" onclick="sendAnswer('SI')">❤️ Sì</button>
+        <button class="no" id="noBtn">😢 No</button>
+    </div>
+</div>
+
+<script>
+    function sendAnswer(answer) {
+        fetch('/answer', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ risposta: answer })
+        });
+
+        window.location.href = "/yes.html";
+    }
+
+    // NO CHE SCAPPA
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+
+    noBtn.addEventListener("mouseover", () => {
+        const maxX = container.clientWidth - noBtn.offsetWidth;
+        const maxY = container.clientHeight - noBtn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+    noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveButton();
+    });
+</script>
+
+</body>
+</html>
