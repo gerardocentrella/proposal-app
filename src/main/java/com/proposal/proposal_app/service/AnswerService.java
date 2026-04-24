@@ -15,7 +15,7 @@ public class AnswerService {
 
         try (FileWriter writer = new FileWriter("risposte.txt", true))
         {
-            writer.write(answer.getRisposta() + " - " + answer.getRisposta() + "\n");
+            writer.write(answer.getRisposta() + " - " + answer.getTimestamp() + "\n");
         }catch (IOException e)
         {
             e.printStackTrace();
